@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="vi">
+
+<head>
+    <meta charset="UTF-8">
+    <title>DOCX Page Counter</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            margin: 0;
+            padding: 50px;
+        }
+
+        .container {
+            width: 500px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,.15);
+        }
+
+        h2 {
+            margin-top: 0;
+            text-align: center;
+        }
+
+        input[type=file] {
+            width: 100%;
+            margin: 20px 0;
+        }
+
+        button {
+            width: 100%;
+            padding: 12px;
+            border: none;
+            border-radius: 5px;
+            background: #0d6efd;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #0b5ed7;
+        }
+
+        #result {
+            margin-top: 25px;
+            font-size: 18px;
+            line-height: 30px;
+        }
+
+        .success {
+            color: green;
+        }
+
+        .error {
+            color: red;
+        }
+
+        .loading {
+            color: #0d6efd;
+        }
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h2>📄 📄 DOCX / PDF Page Counter</h2>
+
+        <input
+            type="file"
+            id="file"
+            accept=".docx,.pdf">
+
+        <button onclick="uploadFile()">
+            Upload & Count Pages
+        </button>
+
+        <div id="result"></div>
+
+    </div>
+
+    <script>
+
+        async function uploadFile() {
+
+            const file = document.getElementById("file").files[0];
+
+            if (!file) {
+
+                alert("Vui lòng chọn file DOCX hoặc PDF.");
+
+                return;
+
+            }
+
+            document.getElementById("result").innerHTML =
+                '<div class="loading">⏳ Đang upload...</div>';
+
+            const formData = new FormData();
+
+            formData.append("file", file);
+
+            try {
+
+                const response = await fetch("/page-count", {
+
+                    method: "POST",
+
+                    body: formData
+
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+
+                    document.getElementById("result").innerHTML = `
+                        <div class="success">
+                            ✅ Thành công
+                            <br><br>
+                            <b>Tên file:</b> ${file.name}
+                            <br>
+                            <b>Số trang:</b> ${data.pages}
+                        </div>
+                    `;
+
+                } else {
+
+                    document.getElementById("result").innerHTML = `
+                        <div class="error">
+                            ❌ ${data.message}
+                        </div>
+                    `;
+
+                }
+
+            }
+            catch (err) {
+
+                document.getElementById("result").innerHTML = `
+                    <div class="error">
+                        ❌ ${err.message}
+                    </div>
+                `;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+
+</html>

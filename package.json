@@ -1,0 +1,20 @@
+{
+  "name": "word-page-api",
+  "version": "1.0.0",
+  "description": "DOCX Page Counter API",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "adm-zip": "^0.6.0",
+    "cors": "^2.8.5",
+    "express": "^5.2.1",
+    "fast-xml-parser": "^5.10.1",
+    "multer": "^2.2.0",
+    "pdf-lib": "^1.17.1"
+  }
+}
